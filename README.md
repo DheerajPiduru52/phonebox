@@ -1,3 +1,58 @@
+<h1 align="center">PhoneBox · Terminal theme</h1>
+
+<p align="center"><b>A fork of <a href="https://github.com/ersinkoc/phonebox">PhoneBox</a> by <a href="https://github.com/ersinkoc">Ersin Koç</a>
+that adds a green-phosphor “hacker terminal” theme.</b><br>
+All of PhoneBox is Ersin Koç's work, released under the <a href="LICENSE">MIT licence</a>; this fork only adds the theme.
+The original README follows below.</p>
+
+<p align="center"><img src="docs/screenshots/terminal-theme-phone.png" width="900" alt="PhoneBox with the Terminal theme on a Samsung Galaxy A15: pixel clock, weather, media card and PC stats in glowing green"><br>
+<sub>Running on a Samsung Galaxy A15 over USB.</sub></p>
+
+### What the theme changes
+
+- **CRT screen:** scanlines, a faint flicker and a vignette, glowing text, and one phosphor green for every widget,
+  album art and icon.
+- **Terminal type:** JetBrains Mono for text, VT323 pixel numerals for the clock and stats, Share Tech Mono for labels.
+  The fonts are bundled, so the theme works offline.
+- **Loading bars:** memory, disk, media and volume bars become framed tracks of green blocks, like an old
+  `LOADING…` screen.
+- **Prompts everywhere:** `> titles`, `$ labels`, `./shortcuts`, `[ AI QUOTAS ]`, a blinking block cursor after the
+  date, a blinking clock colon and `[ NO SIGNAL ]` when nothing is playing.
+- **Square cards** with corner ticks. Keys flash inverted when pressed.
+
+| AI quotas | System |
+|---|---|
+| ![AI quotas in the Terminal theme](docs/screenshots/terminal-theme-ai-quotas.png) | ![System page in the Terminal theme](docs/screenshots/terminal-theme-system.png) |
+| **Shortcuts** | **Media and weather** |
+| ![Shortcuts in the Terminal theme](docs/screenshots/terminal-theme-shortcuts.png) | ![Media and weather in the Terminal theme](docs/screenshots/terminal-theme-music.png) |
+
+### Use it
+
+1. Build the phone app and the desktop agent from this fork (see [Development](docs/DEVELOPMENT.md)). The official
+   PhoneBox releases don't include this theme yet.
+2. In the desktop settings, open **Display › Theme** and choose **Terminal**.
+3. For the full look, also set **General › Appearance** to the **Seamless panel** preset with the **Mono** font and
+   corner radius **0**.
+
+The theme follows the phone's reduced-motion setting (the flicker and blinking stop). The details are in
+[Appearance › Terminal theme](docs/APPEARANCE.md#terminal-theme). The theme lives in one file,
+[`terminal.css`](android/app/src/main/assets/www/terminal.css), and only applies while the theme is set to Terminal.
+
+### Credits
+
+- **[PhoneBox](https://github.com/ersinkoc/phonebox)** by [Ersin Koç](https://github.com/ersinkoc): the app, the
+  agent, every widget and the original themes. MIT licence.
+- **Fonts:** [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) by the JetBrains Mono Project Authors,
+  [VT323](https://fonts.google.com/specimen/VT323) by the VT323 Project Authors (Peter Hull) and
+  [Share Tech Mono](https://fonts.google.com/specimen/Share+Tech+Mono) by Carrois Type Design (Ralph du Carrois), all under the
+  [SIL Open Font License 1.1](android/app/src/main/assets/www/fonts/). They are bundled unmodified.
+- **Terminal theme** by [DheerajPiduru52](https://github.com/DheerajPiduru52).
+
+This is an unofficial fork, not affiliated with or endorsed by the PhoneBox project. Bugs in the theme belong here,
+not upstream.
+
+---
+
 <p align="center"><img src="agent/PhoneBox.Agent/phonebox.ico" width="72" alt="PhoneBox icon"></p>
 
 <h1 align="center">PhoneBox</h1>
