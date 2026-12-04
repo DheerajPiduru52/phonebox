@@ -50,6 +50,34 @@ retaining meaningful content such as album art, signal-meter colors and circular
 choices take precedence over a preset. Page edge padding always reserves the device safe area and page-navigation
 space. Grid spacing uses CSS grid gap, keeping widget coordinates unchanged.
 
+## Terminal theme
+
+**Settings › Display › Theme › Terminal** turns the panel into an old green-phosphor terminal.
+
+![Terminal theme on a Samsung Galaxy A15](screenshots/terminal-theme-phone.png)
+
+- **Type.** Three monospace fonts ship with the panel, so no network is needed: JetBrains Mono for text, VT323 for the
+  big pixel numerals (clock, stats, quota percentages) and Share Tech Mono for labels. All three are under the SIL
+  Open Font License; the licences are next to the fonts in `fonts/`.
+- **CRT.** Scanlines, a faint flicker and a vignette lie over the whole panel. Text and icons glow. Every widget is
+  tinted to the same phosphor green, so album art, coloured icons and provider logos fit in too.
+- **Loading bars.** Memory, disk, media progress and volume bars become a framed track of green blocks with a black
+  gap, like an old "LOADING…" screen. Sliders use the same blocks.
+- **Prompts.** Widget titles start with `>`, stat labels with `$`, shortcut keys with `./`, AI quota names are wrapped
+  in `[ ]`, the date ends in a blinking block cursor and the clock's colon blinks. With no album art the media card
+  shows `[ NO SIGNAL ]`.
+- **Cards.** Square cards with corner ticks. A pressed key inverts to green on black.
+
+| AI quotas | System |
+|---|---|
+| ![AI quotas in the Terminal theme](screenshots/terminal-theme-ai-quotas.png) | ![System page in the Terminal theme](screenshots/terminal-theme-system.png) |
+| **Shortcuts** | **Media and weather** |
+| ![Shortcuts in the Terminal theme](screenshots/terminal-theme-shortcuts.png) | ![Media and weather in the Terminal theme](screenshots/terminal-theme-music.png) |
+
+It goes best with the **Seamless panel** preset, the **Mono** font and square corners (radius 0). The accent colour is
+not used: the theme is always green. When the phone asks for reduced motion (Android: Remove animations), the flicker
+and blinking stop. The theme lives in `terminal.css` and only applies while `display.theme` is `"terminal"`.
+
 ## Wallpaper
 
 **Settings › Display › Wallpaper** puts a picture of your own (JPEG, PNG or WEBP, up to 4 MB) behind every page.

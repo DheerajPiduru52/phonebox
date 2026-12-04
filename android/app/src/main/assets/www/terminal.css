@@ -1,0 +1,295 @@
+/* Terminal theme for the PhoneBox panel: green phosphor CRT look, scanlines, segmented loading bars.
+   Active only when Settings › Display › Theme is "terminal" (body[data-theme="terminal"]).
+   Fonts (SIL OFL 1.1, licences in fonts/): JetBrains Mono for text, VT323 for big numerals, Share Tech Mono for labels. */
+
+@font-face { font-family: "PB Term"; src: url("fonts/JetBrainsMono.ttf") format("truetype"); font-weight: 100 800; font-display: block; }
+@font-face { font-family: "PB CRT"; src: url("fonts/VT323-Regular.ttf") format("truetype"); font-display: block; }
+@font-face { font-family: "PB Label"; src: url("fonts/ShareTechMono-Regular.ttf") format("truetype"); font-display: block; }
+
+body[data-theme="terminal"] {
+  --phos: #33ff66;
+  --phos-hi: #b6ffc8;
+  --phos-glow: 0 0 2px rgba(51, 255, 102, .9), 0 0 9px rgba(51, 255, 102, .45);
+  --bg: #010601;
+  --card: rgba(0, 255, 65, .028);
+  --card-hi: rgba(0, 255, 65, .07);
+  --line: rgba(51, 255, 102, .32);
+  --text: #4dff7a;
+  --muted: #22b94c;
+  --dim: #127a30;
+  --accent: #33ff66;
+  --cpu: #33ff66;
+  --gpu: #9dff00;
+  --ram: #00ffc8;
+  --net: #ffb000;
+  --up: #00e5ff;
+  --ok: #33ff66;
+  --err: #ff3b3b;
+  --ambient: 0, 255, 65;
+  color-scheme: dark;
+}
+
+/* ---------- type ---------- */
+body[data-theme="terminal"],
+body[data-theme="terminal"] .w,
+body[data-theme="terminal"] .w.has-widget-font,
+body[data-theme="terminal"] .w.has-widget-font :is(button, input, textarea, select, .cmd-o, .cmd-o.big, .qt-mark),
+body[data-theme="terminal"] :is(button, input, textarea, select) {
+  font-family: "PB Term", "Cascadia Mono", Consolas, monospace !important;
+}
+body[data-theme="terminal"] .w {
+  color: var(--text);
+  text-shadow: var(--phos-glow);
+  font-variant-ligatures: none;
+}
+body[data-theme="terminal"] :is(.w-title, .t-label, .q-label, .q-plan, .m-app, .s-label, .date, .q-reset, .q-pace, .q-upd) {
+  font-family: "PB Label", "PB Term", monospace !important;
+  letter-spacing: .08em;
+}
+
+/* panel headings read as prompts */
+body[data-theme="terminal"] .w-title::before { content: "> "; color: var(--phos-hi); }
+body[data-theme="terminal"] .t-label::before { content: "$ "; color: var(--dim); }
+body[data-theme="terminal"] .t-label,
+body[data-theme="terminal"] .w-title { color: var(--phos) !important; text-transform: uppercase; }
+
+/* ---------- CRT: vignette, phosphor haze, scanlines, flicker ---------- */
+body[data-theme="terminal"]::before {
+  display: block !important;
+  opacity: 1 !important;
+  background:
+    radial-gradient(120% 95% at 50% 50%, rgba(0, 255, 65, .055) 0%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .72) 100%) !important;
+}
+body[data-theme="terminal"]::after {
+  content: "";
+  position: fixed; inset: 0; z-index: 60; pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, .34) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
+    repeating-linear-gradient(to right, rgba(255, 0, 0, .018) 0 1px, rgba(0, 255, 0, .018) 1px 2px, rgba(0, 0, 255, .018) 2px 3px);
+  animation: pb-term-flicker 6s steps(1) infinite;
+}
+@keyframes pb-term-flicker {
+  0%, 100% { opacity: 1; }
+  41% { opacity: .9; }
+  42% { opacity: 1; }
+  77% { opacity: .94; }
+  78% { opacity: 1; }
+}
+
+/* ---------- monochrome phosphor: every widget colour, chart and picture comes out green ---------- */
+body[data-theme="terminal"] #pager {
+  filter: grayscale(1) sepia(1) hue-rotate(68deg) saturate(5) brightness(1.08);
+}
+/* keep the page-change blur (style.css #pager.fade), which the filter above would override */
+body[data-theme="terminal"] #pager.fade {
+  filter: grayscale(1) sepia(1) hue-rotate(68deg) saturate(5) brightness(1.08) blur(8px);
+}
+
+/* ---------- panels ---------- */
+body[data-theme="terminal"] .card:not(.w-quotas, .w-shortcuts),
+body[data-theme="terminal"] .w.card:not(.w-quotas, .w-shortcuts) {
+  background: var(--card) !important;
+  background-image: none !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 18px rgba(0, 255, 65, .06), 0 0 0 1px rgba(0, 0, 0, .6) !important;
+}
+/* corner ticks, like a framed TUI box */
+body[data-theme="terminal"] .w.card:not(.w-quotas, .w-shortcuts)::after,
+body[data-theme="terminal"] .q-card::after {
+  content: "";
+  position: absolute; inset: -1px; pointer-events: none; z-index: 3;
+  background:
+    linear-gradient(var(--phos), var(--phos)) top left / 10px 2px no-repeat,
+    linear-gradient(var(--phos), var(--phos)) top left / 2px 10px no-repeat,
+    linear-gradient(var(--phos), var(--phos)) top right / 10px 2px no-repeat,
+    linear-gradient(var(--phos), var(--phos)) top right / 2px 10px no-repeat,
+    linear-gradient(var(--phos), var(--phos)) bottom left / 10px 2px no-repeat,
+    linear-gradient(var(--phos), var(--phos)) bottom left / 2px 10px no-repeat,
+    linear-gradient(var(--phos), var(--phos)) bottom right / 10px 2px no-repeat,
+    linear-gradient(var(--phos), var(--phos)) bottom right / 2px 10px no-repeat;
+  opacity: .85;
+}
+
+/* ---------- clock ---------- */
+body[data-theme="terminal"] .clock {
+  font-family: "PB CRT", "PB Term", monospace !important;
+  font-weight: 400 !important;
+  letter-spacing: .02em !important;
+  color: var(--phos-hi);
+  text-shadow: 0 0 3px rgba(182, 255, 200, .95), 0 0 14px rgba(51, 255, 102, .75), 0 0 34px rgba(51, 255, 102, .35);
+}
+body[data-theme="terminal"] .clock :is(.hh, .mm) { font-weight: 400 !important; }
+body[data-theme="terminal"] .clock .colon { opacity: 1; animation: pb-term-blink 1s steps(1) infinite; }
+body[data-theme="terminal"] .clock .colon.dim { opacity: 1; }
+body[data-theme="terminal"] .clock :is(.sec, .ap) { font-family: "PB CRT", monospace !important; color: var(--muted); font-size: .28em; }
+body[data-theme="terminal"] .date { color: var(--muted) !important; text-transform: uppercase; }
+body[data-theme="terminal"] .date::after {
+  content: "\2588"; display: inline-block; margin-inline-start: .35em; color: var(--phos);
+  animation: pb-term-blink 1.06s steps(1) infinite;
+}
+@keyframes pb-term-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+/* ---------- stat tiles and charts ---------- */
+body[data-theme="terminal"] .w-stat { --c: var(--phos) !important; }
+body[data-theme="terminal"] .t-val b { font-family: "PB CRT", monospace !important; font-weight: 400 !important; font-size: clamp(22px, 42cqh, 58px) !important; letter-spacing: 0 !important; }
+body[data-theme="terminal"] .w-stat :is(.t-val, .t-sub) { text-shadow: var(--phos-glow) !important; }
+body[data-theme="terminal"] .t-sub { color: var(--dim) !important; }
+body[data-theme="terminal"] .w-stat canvas { opacity: .8; filter: drop-shadow(0 0 3px rgba(51, 255, 102, .7)); }
+
+/* ---------- media ---------- */
+body[data-theme="terminal"] .art-wrap { border-radius: 0 !important; border: 1px solid var(--line); background: #000 !important; box-shadow: none !important; }
+body[data-theme="terminal"] .art-wrap img { filter: grayscale(1) contrast(1.35) brightness(.9); }
+body[data-theme="terminal"] .art-wrap::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: rgba(0, 255, 65, .55); mix-blend-mode: multiply;
+}
+body[data-theme="terminal"] .art-ph { color: var(--phos); text-shadow: var(--phos-glow); font-size: 0 !important; }
+body[data-theme="terminal"] .art-ph > * { display: none; }
+body[data-theme="terminal"] .art-ph::before {
+  content: "[ NO SIGNAL ]"; font-family: "PB Label", monospace; font-size: clamp(10px, 9cqmin, 15px); letter-spacing: .14em;
+  animation: pb-term-blink 1.6s steps(1) infinite;
+}
+body[data-theme="terminal"] .m-title { color: var(--phos-hi); font-weight: 600; }
+body[data-theme="terminal"] .m-artist { color: var(--muted); }
+body[data-theme="terminal"] .w-media :is(button, .ic) { color: var(--phos) !important; }
+body[data-theme="terminal"] .w-media .play {
+  background: transparent !important; border: 1px solid var(--phos) !important; border-radius: 0 !important;
+  color: var(--phos) !important; box-shadow: 0 0 10px rgba(51, 255, 102, .4) !important;
+}
+body[data-theme="terminal"] :is(input[type="range"]) { accent-color: var(--phos); filter: drop-shadow(0 0 3px rgba(51, 255, 102, .6)); }
+
+/* ---------- shortcut keys ---------- */
+body[data-theme="terminal"] .key {
+  --k: var(--phos) !important;
+  background: rgba(0, 255, 65, .035) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 14px rgba(0, 255, 65, .05);
+}
+body[data-theme="terminal"] .key .k-icon { filter: grayscale(1) brightness(1.15) sepia(1) hue-rotate(65deg) saturate(6) drop-shadow(0 0 4px rgba(51, 255, 102, .7)); }
+body[data-theme="terminal"] .key .k-label { color: var(--text) !important; text-transform: uppercase; letter-spacing: .06em; }
+body[data-theme="terminal"] .key .k-label::before { content: "./"; color: var(--dim); }
+body[data-theme="terminal"] .key:active { transform: none; filter: none; background: var(--phos) !important; }
+body[data-theme="terminal"] .key:active :is(.k-label, .k-label::before) { color: #001a06 !important; text-shadow: none; }
+body[data-theme="terminal"] .key:active .k-icon { filter: grayscale(1) brightness(0); }
+
+/* ---------- AI quotas ---------- */
+body[data-theme="terminal"] .q-card {
+  --q: var(--phos) !important;
+  border-radius: 0 !important;
+  border: 1px solid var(--line) !important;
+  background: var(--card) !important;
+}
+body[data-theme="terminal"] .w-quotas { background: none !important; border: 0 !important; box-shadow: none !important; }
+body[data-theme="terminal"] .q-head { flex-wrap: nowrap; min-width: 0; }
+body[data-theme="terminal"] .q-name {
+  font-family: "PB Label", monospace !important; text-transform: uppercase; letter-spacing: .08em; color: var(--phos-hi);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto;
+}
+body[data-theme="terminal"] .q-plan { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@container (max-width: 380px) {
+  body[data-theme="terminal"] .q-plan { display: none; }
+  body[data-theme="terminal"] .q-name { letter-spacing: .04em; }
+}
+body[data-theme="terminal"] .q-name::before { content: "[ "; color: var(--dim); }
+body[data-theme="terminal"] .q-name::after { content: " ]"; color: var(--dim); }
+body[data-theme="terminal"] .q-logo { filter: grayscale(1) sepia(1) hue-rotate(65deg) saturate(6); }
+body[data-theme="terminal"] .q-plan { border-radius: 0 !important; background: transparent !important; border: 1px solid var(--line); color: var(--phos) !important; }
+body[data-theme="terminal"] .q-dial svg { filter: drop-shadow(0 0 4px rgba(51, 255, 102, .7)); }
+body[data-theme="terminal"] .q-dial circle { stroke-linecap: butt !important; }
+body[data-theme="terminal"] .q-dial :is(.bg, circle:first-child) { stroke: rgba(51, 255, 102, .14) !important; }
+body[data-theme="terminal"] .q-dial :is(.fg) { stroke: var(--phos) !important; }
+body[data-theme="terminal"] .q-dial .pace { stroke: var(--phos-hi) !important; stroke-width: 2 !important; }
+body[data-theme="terminal"] .q-card { position: relative; }
+body[data-theme="terminal"] .q-pct { font-family: "PB CRT", monospace !important; font-weight: 400 !important; font-size: min(15cqh, 40px) !important; color: var(--phos-hi); }
+body[data-theme="terminal"] :is(.q-left, .q-pace.calm) { color: var(--phos) !important; }
+body[data-theme="terminal"] .q-pace.fast { color: #ffb000 !important; }
+body[data-theme="terminal"] :is(.q-pace.over, .q-alert, .q-err) { color: var(--err) !important; text-shadow: 0 0 6px rgba(255, 59, 59, .7) !important; }
+
+/* ---------- progress bars: "HACKING IN PROGRESS" style ----------
+   a 2px phosphor frame, a black gap, then square segments. */
+body[data-theme="terminal"] {
+  --seg: repeating-linear-gradient(90deg, var(--phos) 0 7px, transparent 7px 10px);
+}
+/* meters: RAM, VRAM, disks, push values */
+body[data-theme="terminal"] .track {
+  height: 13px !important;
+  padding: 2px !important;
+  border: 2px solid var(--phos) !important;
+  border-radius: 0 !important;
+  background: #000 !important;
+  box-shadow: 0 0 6px rgba(51, 255, 102, .35), inset 0 0 6px rgba(51, 255, 102, .15) !important;
+  flex-shrink: 0;
+}
+body[data-theme="terminal"] .track i {
+  border-radius: 0 !important;
+  background: var(--seg) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 0 2px rgba(51, 255, 102, .8));
+}
+body[data-theme="terminal"] .meters { gap: 4px !important; }
+body[data-theme="terminal"] .track i { --seg: repeating-linear-gradient(90deg, var(--phos) 0 6px, transparent 6px 8px); }
+
+/* media position: the bar's ::before is the frame, .fill the segments */
+body[data-theme="terminal"] .bar { height: 22px !important; }
+body[data-theme="terminal"] .bar::before {
+  height: 16px !important;
+  border: 2px solid var(--phos) !important;
+  border-radius: 0 !important;
+  background: #000 !important;
+  box-shadow: 0 0 6px rgba(51, 255, 102, .35) !important;
+}
+body[data-theme="terminal"] .fill {
+  height: 8px !important;
+  margin-inline-start: 4px;
+  max-width: calc(100% - 8px);
+  border-radius: 0 !important;
+  background: var(--seg) !important;
+  filter: drop-shadow(0 0 2px rgba(51, 255, 102, .8));
+}
+body[data-theme="terminal"] .fill::after {
+  /* the knob becomes a block cursor at the head */
+  width: 4px !important; height: 12px !important; top: -2px !important; right: -6px !important;
+  border-radius: 0 !important; background: var(--phos-hi) !important; box-shadow: 0 0 6px rgba(51, 255, 102, .9) !important;
+}
+body[data-theme="terminal"] .bar.scrubbing .fill::after,
+body[data-theme="terminal"] .bar:focus-visible .fill::after { transform: none !important; box-shadow: 0 0 10px rgba(182, 255, 200, 1) !important; }
+
+/* sliders (volume and friends) */
+body[data-theme="terminal"] input[type=range]::-webkit-slider-runnable-track {
+  height: 16px !important;
+  border: 2px solid var(--phos) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 2px #000, 0 0 6px rgba(51, 255, 102, .35) !important;
+  background:
+    linear-gradient(to right, transparent var(--p, 50%), #000 var(--p, 50%)),
+    repeating-linear-gradient(90deg, var(--phos) 0 7px, #000 7px 10px) !important;
+}
+body[data-theme="terminal"] input[type=range]::-webkit-slider-thumb {
+  width: 4px !important; height: 12px !important; margin-top: 0 !important;
+  border-radius: 0 !important; background: var(--phos-hi) !important; box-shadow: 0 0 6px rgba(51, 255, 102, .9) !important;
+}
+body[data-theme="terminal"] input[type=range] { filter: none !important; }
+
+/* labels that sit on top of bars read like the loader caption */
+body[data-theme="terminal"] .meters :is(.ml, .m-l, label, span:first-child) { text-transform: uppercase; }
+
+/* ---------- page dots / bar ---------- */
+body[data-theme="terminal"] #dots i { border-radius: 0 !important; background: rgba(51, 255, 102, .28) !important; }
+body[data-theme="terminal"] #dots i.on { background: var(--phos) !important; box-shadow: 0 0 6px rgba(51, 255, 102, .8); }
+body[data-theme="terminal"] #dots { background: rgba(0, 10, 2, .85) !important; border-color: var(--line) !important; border-radius: 0 !important; }
+
+/* ---------- overlays (offline, approvals, night clock) ---------- */
+body[data-theme="terminal"] #offline { font-family: "PB Term", monospace !important; color: var(--err); border-radius: 0 !important; }
+body[data-theme="terminal"] #nClock { font-family: "PB CRT", monospace !important; color: var(--phos); text-shadow: var(--phos-glow); }
+body[data-theme="terminal"] #approval :is(button, .ap-btn) { border-radius: 0 !important; font-family: "PB Term", monospace !important; }
+
+/* generic rounded bits inside widgets go square */
+body[data-theme="terminal"] .w :is(button, .chip-btn, .sc, .deck-button, .deck-channel, .proc, .sess, .gh-pr) { border-radius: 0 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-theme="terminal"]::after,
+  body[data-theme="terminal"] .clock .colon,
+  body[data-theme="terminal"] .date::after { animation: none !important; }
+}

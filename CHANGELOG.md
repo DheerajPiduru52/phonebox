@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Terminal theme**: Settings › Display › Theme › Terminal turns the panel into a green-phosphor CRT: scanlines and a
+  vignette, JetBrains Mono / VT323 / Share Tech Mono (SIL OFL, bundled under `fonts/`), segmented "loading" bars,
+  bracketed headings, square cards with corner ticks and a blinking cursor. Every widget is tinted to one green.
+  Animations stop with the system's reduced-motion setting. See [Appearance › Terminal theme](docs/APPEARANCE.md#terminal-theme).
 - **AI quotas**: Ollama Cloud, a fifth provider. It reads `ollama.com/api/balance` with an API key saved in Settings ›
   General › AI quotas & CodexBar (write-only, never sent to the phone) or, without one, `OLLAMA_API_KEY`, and asks only
   while an enabled page shows Ollama: it is not ticked by default. Current plans show one **Monthly** limit with the
