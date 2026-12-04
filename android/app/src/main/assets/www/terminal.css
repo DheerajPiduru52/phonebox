@@ -171,7 +171,8 @@ body[data-theme="terminal"] .key .k-icon { filter: grayscale(1) brightness(1.15)
 body[data-theme="terminal"] .key .k-label { color: var(--text) !important; text-transform: uppercase; letter-spacing: .06em; }
 body[data-theme="terminal"] .key .k-label::before { content: "./"; color: var(--dim); }
 body[data-theme="terminal"] .key:active { transform: none; filter: none; background: var(--phos) !important; }
-body[data-theme="terminal"] .key:active :is(.k-label, .k-label::before) { color: #001a06 !important; text-shadow: none; }
+body[data-theme="terminal"] .key:active .k-label,
+body[data-theme="terminal"] .key:active .k-label::before { color: #001a06 !important; text-shadow: none; }
 body[data-theme="terminal"] .key:active .k-icon { filter: grayscale(1) brightness(0); }
 
 /* ---------- AI quotas ---------- */
