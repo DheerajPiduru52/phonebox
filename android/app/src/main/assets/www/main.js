@@ -3623,7 +3623,7 @@ function applyWallpaper(w = {}) {
 
 function applyTheme() {
   const theme = cfg.display?.theme;
-  const name = ['amoled', 'midnight', 'warm', 'graphite', 'white'].includes(theme) ? theme : 'default';
+  const name = ['amoled', 'midnight', 'warm', 'graphite', 'white', 'terminal'].includes(theme) ? theme : 'default';
   document.body.dataset.theme = name;
   return name;
 }

@@ -1285,6 +1285,7 @@ public class DisplayThemeConfigTests
     [Theory]
     [InlineData("""{"display":{"theme":"white"}}""", "white")]
     [InlineData("""{"display":{"theme":"graphite"}}""", "graphite")]
+    [InlineData("""{"display":{"theme":"terminal"}}""", "terminal")]
     [InlineData("""{"display":{"theme":"unknown"}}""", "default")]
     public void NormalizesThemeOnSave(string input, string expected) =>
         Assert.Equal(expected, SavedDisplay(input).Theme);
