@@ -3,7 +3,7 @@
 <p align="center"><b>A fork of <a href="https://github.com/ersinkoc/phonebox">PhoneBox</a> by <a href="https://github.com/ersinkoc">Ersin Koç</a>
 that adds a green-phosphor “hacker terminal” theme.</b><br>
 All of PhoneBox is Ersin Koç's work, released under the <a href="LICENSE">MIT licence</a>; this fork only adds the theme.
-The original README follows below.</p>
+The original README is at the bottom of this page.</p>
 
 <p align="center"><img src="docs/screenshots/terminal-theme-phone.png" width="900" alt="PhoneBox with the Terminal theme on a Samsung Galaxy A15: pixel clock, weather, media card and PC stats in glowing green"><br>
 <sub>Running on a Samsung Galaxy A15 over USB.</sub></p>
@@ -51,7 +51,8 @@ The theme follows the phone's reduced-motion setting (the flicker and blinking s
 This is an unofficial fork, not affiliated with or endorsed by the PhoneBox project. Bugs in the theme belong here,
 not upstream.
 
----
+<details>
+<summary><b>Original PhoneBox README</b> (click to expand)</summary>
 
 <p align="center"><img src="agent/PhoneBox.Agent/phonebox.ico" width="72" alt="PhoneBox icon"></p>
 
@@ -343,3 +344,5 @@ People who tested PhoneBox on their own hardware:
 ## License
 
 [MIT](LICENSE)
+
+</details>
