@@ -53,6 +53,24 @@ test('the terminal theme keeps status colours apart from its green', async ({ pa
   await expect(page.locator('#terminal-status .waiting .st')).toHaveCSS('background-color', 'rgb(239, 68, 68)');
 });
 
+test('the terminal theme keeps a pushed level in a Smart Stack title and in its bar', async ({ page }) => {
+  await show(page, { theme: 'terminal' });
+  await page.evaluate(() => {
+    const stack = document.createElement('div');
+    stack.id = 'terminal-push';
+    stack.className = 'w';
+    stack.style.cssText = 'position:fixed;top:0;left:0;width:200px;pointer-events:none';
+    stack.innerHTML = '<div class="w-title" id="terminal-plain">Stack</div>'
+      + '<div class="w w-push" style="--c: var(--err)"><div class="w-title" id="terminal-level">Build</div>'
+      + '<div class="track"><i style="width:50%"></i></div></div>';
+    document.body.append(stack);
+  });
+  await expect(page.locator('#terminal-level')).toHaveCSS('color', 'rgb(255, 69, 69)');
+  await expect(page.locator('#terminal-push .track i')).toHaveCSS('background-image', /rgb\(255, 69, 69\)/);
+  // an ordinary heading stays green
+  await expect(page.locator('#terminal-plain')).toHaveCSS('color', 'rgb(51, 255, 102)');
+});
+
 test('the terminal theme uses its green over the stock accent, but not over a chosen one', async ({ page }) => {
   await show(page, { theme: 'terminal', accent: '#2dd4bf' });
   await expect.poll(() => page.evaluate(() => document.documentElement.style.getPropertyValue('--accent'))).toBe('rgb(51, 255, 102)');

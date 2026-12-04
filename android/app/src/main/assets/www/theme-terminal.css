@@ -81,6 +81,8 @@ html[data-theme="terminal"] .q-upd {
 /* headings read as prompts; a stat's label keeps its metric's colour */
 html[data-theme="terminal"] .w-title { text-transform: uppercase; }
 html[data-theme="terminal"] .w:not(.w-push) .w-title { color: var(--phos); }
+/* a pushed value inside a Smart Stack keeps its level, as under the white theme */
+html[data-theme="terminal"] .w .w-push .w-title { color: var(--c, var(--muted)); }
 html[data-theme="terminal"] .w-title::before { content: "> "; color: var(--phos-hi); }
 html[data-theme="terminal"] .t-label { text-transform: uppercase; }
 html[data-theme="terminal"] .t-label::before { content: "$ "; color: var(--dim); }
@@ -281,7 +283,8 @@ html[data-theme="terminal"] .track {
 }
 html[data-theme="terminal"] .track i {
   border-radius: 0;
-  background: repeating-linear-gradient(90deg, var(--phos) 0 6px, transparent 6px 8px);
+  /* segments in the bar's own colour (a pushed level, a metric), as stock; green when it has none */
+  background: repeating-linear-gradient(90deg, var(--c, var(--phos)) 0 6px, transparent 6px 8px);
   box-shadow: none;
 }
 /* media position: the bar's ::before is the frame, .fill the segments, its knob a block cursor */
